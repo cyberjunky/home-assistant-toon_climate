@@ -1,10 +1,12 @@
 {
   "domain": "toon_climate",
   "name": "Toon Climate",
+  "categories": ["climate.thermostats_heating"],
   "codeowners": [
     "@cyberjunky"
   ],
   "config_flow": true,
+  "connectivity": ["network"],
   "dependencies": [],
   "documentation": "https://github.com/cyberjunky/home-assistant-toon_climate",
   "integration_type": "device",
