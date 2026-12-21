@@ -43,7 +43,10 @@ jobs:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt -r requirements_lint.txt
+        run: |
+          pip install -r requirements.txt -r requirements_lint.txt
+          # In the version this Home Assistant was released with: a newer habluetooth broke every test
+          pip install "$(grep '^habluetooth==' "$(python -c 'import homeassistant as h; print(h.__path__[0])')/package_constraints.txt")"
 
       - name: Run pytest
         run: pytest tests/ -q
